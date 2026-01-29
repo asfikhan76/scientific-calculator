@@ -55,6 +55,20 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
           script: |
             ./gradlew connectedDebugAndroidTest --no-daemon
+
+      - name: Collect device logs on failure
+        if: ${{ failure() }}
+        run: |
+          mkdir -p app/build/reports/connected
+          adb devices || true
+          adb logcat -d > app/build/reports/connected/device-logcat.txt || true
+
+      - name: Capture emulator screenshot on failure
+        if: ${{ failure() }}
+        run: |
+          mkdir -p app/build/reports/connected
+          adb exec-out screencap -p > app/build/reports/connected/screenshot.png || true
+
       - name: Upload instrumentation test reports
         if: always()
         uses: actions/upload-artifact@v4
