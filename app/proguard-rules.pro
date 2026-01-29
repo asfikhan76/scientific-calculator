@@ -1,0 +1,6 @@
+-keep class com.example.scicalc.** { *; }
+-keepattributes Signature
+-keep class retrofit2.** { *; }
+-keep class okhttp3.** { *; }
+-keepclassmembers class * { @retrofit2.http.* <methods>; }
+-keepclassmembers class okhttp3.** { *; }

@@ -1,0 +1,125 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+    id 'dagger.hilt.android.plugin'
+}
+
+android {
+    namespace 'com.example.scicalc'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.scicalc"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "com.google.dagger.hilt.android.testing.HiltTestRunner"
+
+        // Placeholders for API keys. For local development add to local.properties and map via gradle, or set at runtime via secure prefs.
+        buildConfigField "String", "GEMINI_API_KEY", '""'
+        buildConfigField "String", "OPENAI_API_KEY", '""'
+    }
+
+    signingConfigs {
+        release {
+            // Provide signing config via project properties or CI secrets
+            if (project.hasProperty('keystoreFile')) {
+                storeFile file(project.property('keystoreFile'))
+                storePassword project.property('keystorePassword')
+                keyAlias project.property('keystoreAlias')
+                keyPassword project.property('keystoreKeyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion "1.5.15"
+    }
+
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.25"
+
+    // AndroidX & Compose
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.compose.ui:ui:1.6.1'
+    implementation 'androidx.compose.material3:material3:1.2.0'
+    implementation 'androidx.compose.ui:ui-tooling-preview:1.6.1'
+    implementation 'androidx.activity:activity-compose:1.8.0'
+
+    // Lifecycle
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1'
+
+    // Hilt
+    implementation 'com.google.dagger:hilt-android:2.47'
+    kapt 'com.google.dagger:hilt-compiler:2.47'
+    implementation 'androidx.hilt:hilt-navigation-compose:1.1.0'
+
+    // Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+
+    // Material Components (styles used by Android themes)
+    implementation 'com.google.android.material:material:1.9.0'
+
+    // Networking & AI clients
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Security
+    implementation 'androidx.security:security-crypto:1.1.0'
+
+    // Utilities
+    implementation 'com.google.accompanist:accompanist-systemuicontroller:0.30.1'
+
+    // Optional graphing (add-on)
+    implementation 'com.github.PhilJay:MPAndroidChart:3.1.0'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.11.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.6.1'
+    androidTestImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:core:1.5.0'
+
+    // Hilt testing
+    androidTestImplementation 'com.google.dagger:hilt-android-testing:2.47'
+    kaptAndroidTest 'com.google.dagger:hilt-compiler:2.47'
+
+    // Test runner utilities
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+
+    debugImplementation 'androidx.compose.ui:ui-tooling:1.6.1'
+}
